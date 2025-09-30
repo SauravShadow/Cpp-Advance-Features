@@ -1,0 +1,7 @@
+Exploring the advance features provided by C++
+- MultiThreading, concurrency
+- Templates & & Generic Programming
+- STL Advance Usage
+- Smart Pointers and Resource Management
+- Lambda functions
+- 
