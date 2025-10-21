@@ -1,0 +1,17 @@
+// Thread synchronization pattern
+- Producer-Consumer pattern
+    Using condition variable or semaphores
+    Bounded/Unbounded queues
+
+- Reader-Writer locks
+    Multiple reader can access at once
+    Writer gets exclusive access
+    std::shared_mutex
+
+- Barrier and Latch
+    Useful when threads must reach a point before proceeding
+    std::barrier and std::latch
+
+- Thread-safe queues and data structures
+    Lock-based vs lock-free queues
+    Using std::queue + mutex vs specialized lock-free containers
