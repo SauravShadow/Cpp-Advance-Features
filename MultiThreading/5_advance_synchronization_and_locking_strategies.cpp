@@ -31,6 +31,8 @@ try_lock
 #include <thread>
 #include <mutex>
 #include <chrono>
+#include <vector>
+#include <shared_mutex>
 
 std::mutex mtx;
 
@@ -52,7 +54,7 @@ void worker(int id)
     }
 }
 
-//try_lock with multiple mutexes
+////////////////////   try_lock with multiple mutexes ///////////////////////
 /*
 Tries to lock all the mutexes without dead lock.
 if one fails, it unlocks the others and return the index of the failed mutex.
@@ -86,7 +88,9 @@ void consumeXY()
     int XplusY = 0;
     while(1)
     {
-        int lockResult = std::try_lock(m1, m2);
+        int lockResult = std::try_lock(m1, m2); 
+        //In the above it tries to lock all the thread (m1 and m2) if success return -1 and if not unlocks all and
+        //returns the 0-based index of the lock which failed.
         if(lockResult == -1)
         {
             if(X != 0 && Y != 0)
@@ -108,8 +112,43 @@ void consumeXY()
     }
 }
 
+
+///////////////////// shared_mutex //////////////////////////
+/*
+A share_mutex allows two kinds of locks:
+    Read Lock - Multiple threads can hold the shared lock simultaneously, allowing for only reading of shared data.
+    Write Lock - Only one thread can hold this lock.
+
+This allows a reader writer pattern, improving performance when reads are frequent and writes are rare.
+*/
+
+shared_mutex rw_mutex; // shared mutex
+int counter = 0;
+
+void reader(int id)
+{
+    for (int i = 0; i < 5; ++i)
+    {
+        std::shared_lock<std::shared_mutex> lock(rw_mutex); // acquire read lock
+        std::cout <<"[Reader " << id << "] reads counter = " << counter << "\n";
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+}
+
+void writer(int id)
+{
+    for (int i = 0; i < 5; ++i)
+    {
+        std::unique_lock<std::shared_mutex> lock(rw_mutex); // acquire write lock
+        ++counter;
+        std::cout << ">>> [Writer " << id << "] increments counter to " << counter << "\n";
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+}
+
 int main()
 {
+    ///////////############### try_lock with multiple mutexes
     std::thread t1(incrementXY, std::ref(X), std::ref(m1), "X");
     std::thread t2(incrementXY, std::ref(Y), std::ref(m2), "Y");
     std::thread t3(consumeXY);
@@ -117,6 +156,25 @@ int main()
     t1.join();
     t2.join();
     t3.join();
+
+    ///////////############### shared_mutex for better reading
+    std::vector<std::thread> threads;
+
+    // 3 readers
+    for(int i = 1; i <= 3; ++i)
+    {
+        threads.emplace_back(reader, i);
+    }
+
+    threads.emplace_back(writer, 1);
+
+    for (auto& t: threads)
+    {
+        t.join();
+    }
+    
+    std::cout << "Final counter = " << counter << "\n";
+
 
     return 0;
 }

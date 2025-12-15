@@ -1,0 +1,60 @@
+# Build directories
+build/
+Build/
+Debug/
+Release/
+out/
+dist/
+bin/
+obj/
+
+# C/C++ artifacts
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+a.out
+*.pch
+*.pdb
+*.map
+*.dSYM/
+
+# Make/CMake
+Makefile
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+cmake_install.cmake
+compile_commands.json
+Testing/
+CTestTestfile.cmake
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Code Runner or local run outputs (if any)
+*.run
+*.stackdump
+

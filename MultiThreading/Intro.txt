@@ -15,3 +15,7 @@
 - Thread-safe queues and data structures
     Lock-based vs lock-free queues
     Using std::queue + mutex vs specialized lock-free containers
+
+
+    - move -> thread
+    - Hardware concurrency - Choosing the number of threads at Runtime
