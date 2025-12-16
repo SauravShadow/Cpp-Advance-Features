@@ -4,4 +4,4 @@ Exploring the advance features provided by C++
 - STL Advance Usage
 - Smart Pointers and Resource Management
 - Lambda functions
-- Virtual tables
+- Virtual tables & Dynamic dispatch
