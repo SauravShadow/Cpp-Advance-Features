@@ -5,3 +5,5 @@ Exploring the advance features provided by C++
 - Smart Pointers and Resource Management
 - Lambda functions
 - Virtual tables & Dynamic dispatch
+- Deep copy and shallow copy
+- RAII
