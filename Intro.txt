@@ -7,3 +7,4 @@ Exploring the advance features provided by C++
 - Virtual tables & Dynamic dispatch
 - Deep copy and shallow copy
 - RAII
+- Internal implementation of map, vector, set and hashing (for unordered_map, unordered_set)
